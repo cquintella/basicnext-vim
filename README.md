@@ -1,6 +1,6 @@
 # basicnext-vim
 
-**Version 0.6** — Official Basic Next (0.6) language support for Vim and Neovim in canonical Vimscript.
+**Version 0.6.6** — Basic Next **0.6.5** language support for Vim and Neovim, in canonical Vimscript. This plugin release does not change the language.
 
 ## Quick Install (Terminal One-Liner)
 
@@ -57,8 +57,10 @@ set runtimepath+=/path/to/basicnext-vim
   * Reindent with `=` (`==` for line, `gg=G` for entire file).
   * Semantic format with `:BnFormat` or `gq` operator (uppercases keywords outside comments/strings and normalizes `END KEYWORD` spacing).
 * **Block Navigation**: `%` navigates between block openings and closers using Vim's built-in `matchit`.
+* **Keyword manual**: On first load, and again when the manual version changes, the plugin downloads `en/21_keywords.md` (Appendix A of the tutorial book) with `curl`. `K` on a keyword opens that entry. `END FUNCTION`, `END FOR` and the other two-word forms are one entry. In a GUI, and in a terminal that supports `balloonevalterm`, resting the mouse on the word shows the same text. `:BnKeywordManual` downloads the file again. Set `let g:basicnext_keyword_manual = 0` to skip the download, or `let g:basicnext_keyword_manual_url` to another `https://` address. The default address is `https://raw.githubusercontent.com/cquintella/basicnext-book/main/en/21_keywords.md`.
 * **Commands**:
   * `:BnFormat`: Formats and reindents the active buffer (aliases: `:BNFormat`, `:BasicNextFormat`).
+  * `:BnKeywordManual`: Download Appendix A again.
   * `:BasicNextRun [args]`: Executes the current file with `bni run`.
   * `:BasicNextCheck [args]`: Checks the current file with `bni check`.
 

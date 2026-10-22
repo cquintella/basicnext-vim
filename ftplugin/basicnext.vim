@@ -1,6 +1,6 @@
 " Vim filetype plugin
 " Language: Basic Next (0.6)
-" Version: 0.6.0
+" Version: 0.6.6
 " Maintainer: Carlos Quintella
 " License: Mozilla Public License Version 2.0
 
@@ -18,6 +18,25 @@ setlocal formatoptions-=t formatoptions+=croql
 
 " Omnifunc autocomplete (ALLCAPS reserved words, types and builtins)
 setlocal omnifunc=basicnext#Complete
+
+" Keyword manual. K looks up the word under the cursor. END FUNCTION is one entry.
+" The download starts when the plugin loads; this call covers a runtimepath
+" that has the ftplugin and not plugin/basicnext.vim.
+call basicnext#InstallKeywordManual()
+command! -buffer -nargs=* BasicNextKeyword call basicnext#KeywordHelp()
+setlocal keywordprg=:BasicNextKeyword
+if get(g:, 'basicnext_keyword_balloon', 1) && exists('+balloonexpr')
+  setlocal balloonexpr=basicnext#Balloon()
+  if has('gui_running')
+    set ballooneval
+  endif
+  if exists('+balloonevalterm')
+    set balloonevalterm
+  endif
+endif
+if exists(':BnKeywordManual') != 2
+  command! -bar BnKeywordManual call basicnext#RefreshKeywordManual()
+endif
 
 " Formatting expression for 'gq'
 setlocal formatexpr=basicnext#FormatExpr()
@@ -55,13 +74,14 @@ command! -buffer -bang -bar BnFormat call basicnext#Format()
 command! -buffer -bang -bar BNFormat call basicnext#Format()
 command! -buffer -bang -bar BasicNextFormat call basicnext#Format()
 
-let b:undo_ftplugin = "setlocal comments< commentstring< formatoptions< omnifunc< formatexpr<"
+let b:undo_ftplugin = "setlocal comments< commentstring< formatoptions< omnifunc< formatexpr< keywordprg< balloonexpr<"
       \ . " | unlet! b:match_words b:match_ignorecase"
       \ . " | silent! delcommand BasicNextRun"
       \ . " | silent! delcommand BasicNextCheck"
       \ . " | silent! delcommand BnFormat"
       \ . " | silent! delcommand BNFormat"
       \ . " | silent! delcommand BasicNextFormat"
+      \ . " | silent! delcommand BasicNextKeyword"
 
 let &cpo = s:cpo_save
 unlet s:cpo_save
