@@ -15,9 +15,9 @@ let g:basicnext#keywords = [
       \ 'FLOAT64', 'FOR', 'FUNCTION', 'HOST', 'IF', 'IMPLEMENTS', 'IMPORT', 'IN',
       \ 'INPUT', 'INT8', 'INT16', 'INT32', 'INT64', 'INTEGER', 'INTERFACE', 'IS',
       \ 'LEN', 'LET', 'NA', 'NAN', 'INF', 'NEW', 'NOT', 'NULL', 'OR', 'OVERRIDE',
-      \ 'PARALLEL', 'POINTER', 'PRINT', 'PRIVATE', 'PROTECTED', 'PUBLIC', 'RELEASE',
+      \ 'POINTER', 'PRINT', 'PRIVATE', 'PROTECTED', 'PUBLIC', 'RELEASE',
       \ 'REPEAT', 'RETURN', 'SELF', 'SHL', 'SHR', 'SIZEOF', 'STATIC', 'STEP',
-      \ 'STOP', 'STRING', 'STRUCT', 'SUPER', 'SYSTEM', 'THEN', 'TIME', 'TIMESTAMP',
+      \ 'STOP', 'STRING', 'STRUCT', 'SUPER', 'THEN', 'TIME', 'TIMESTAMP',
       \ 'TIMEZONE', 'TO', 'TRUE', 'UINT16', 'UINT32', 'UINT64', 'UNTIL', 'VOID',
       \ 'WEAK', 'WHILE', 'XOR'
       \ ]

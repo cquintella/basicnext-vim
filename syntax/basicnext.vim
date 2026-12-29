@@ -66,9 +66,6 @@ syntax region basicnextComment start="/\*" end="\*/" contains=@Spell,basicnextTo
 " 10. Deprecated / Purged Keywords (Error Highlight)
 syntax keyword basicnextDeprecated DELETE
 
-" 11. Reserved for Future (Warning Highlight)
-syntax keyword basicnextReserved PARALLEL SYSTEM
-
 " --- Color Palette Mapping ---
 " Commands in Green
 highlight default basicnextCommand    ctermfg=Green      guifg=#98C379 gui=bold
