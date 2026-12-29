@@ -43,15 +43,15 @@ syntax keyword basicnextStructure FUNCTION CONSTRUCTOR DESTRUCTOR ASYNC
 syntax match   basicnextStructure "\<END\s\+\(FUNCTION\|CONSTRUCTOR\|DESTRUCTOR\|CLASS\|STRUCT\|INTERFACE\)\>"
 
 " 6. Strings and Character Escapes (Red)
-syntax match basicnextEscape contained "\\\([\\"'nrt0]\|x[0-9a-fA-F]\{2}\)"
+syntax match basicnextEscape contained "\\[\"\\ntr]"
 syntax region basicnextString start=+"+ skip=+\\"+ end=+"+ contains=basicnextEscape
 
 " 7. Numbers, Constants and Booleans (Dark Yellow)
-syntax match basicnextNumber "\<0x[0-9a-fA-F]\+\>"
-syntax match basicnextNumber "\<0b[01]\+\>"
-syntax match basicnextNumber "\<\d\+\.\d\+\([eE][+-]\?\d\+\)\?\>"
-syntax match basicnextNumber "\<\d\+[eE][+-]\?\d\+\>"
-syntax match basicnextNumber "\<\d\+\>"
+syntax match basicnextNumber "\<0[xX][0-9a-fA-F]\(_\?[0-9a-fA-F]\)*\>"
+syntax match basicnextNumber "\<0[bB][01]\(_\?[01]\)*\>"
+syntax match basicnextNumber "\<\d\(_\?\d\)*\.\d\(_\?\d\)*\([eE][+-]\?\d\(_\?\d\)*\)\?\>"
+syntax match basicnextNumber "\<\d\(_\?\d\)*[eE][+-]\?\d\(_\?\d\)*\>"
+syntax match basicnextNumber "\<\d\(_\?\d\)*\>"
 syntax keyword basicnextConstant TRUE FALSE NULL NA EOF INF NAN
 
 " 8. Operators (Cyan / Blue)
@@ -65,9 +65,6 @@ syntax region basicnextComment start="/\*" end="\*/" contains=@Spell,basicnextTo
 
 " 10. Deprecated / Purged Keywords (Error Highlight)
 syntax keyword basicnextDeprecated DELETE
-
-" 11. Reserved for Future (Warning Highlight)
-syntax keyword basicnextReserved PARALLEL SYSTEM
 
 " --- Color Palette Mapping ---
 " Commands in Green
